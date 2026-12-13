@@ -1,0 +1,27 @@
+C:\Users\Admin\Downloads\FitnessClub\bin\Debug\FitnessClub.exe.config
+C:\Users\Admin\Downloads\FitnessClub\bin\Debug\FitnessClub.exe
+C:\Users\Admin\Downloads\FitnessClub\bin\Debug\FitnessClub.pdb
+C:\Users\Admin\Downloads\FitnessClub\obj\Debug\FitnessClub.csproj.AssemblyReference.cache
+C:\Users\Admin\Downloads\FitnessClub\obj\Debug\MainWindow.baml
+C:\Users\Admin\Downloads\FitnessClub\obj\Debug\App.baml
+C:\Users\Admin\Downloads\FitnessClub\obj\Debug\MainWindow.g.cs
+C:\Users\Admin\Downloads\FitnessClub\obj\Debug\App.g.cs
+C:\Users\Admin\Downloads\FitnessClub\obj\Debug\FitnessClub_MarkupCompile.cache
+C:\Users\Admin\Downloads\FitnessClub\obj\Debug\FitnessClub.g.resources
+C:\Users\Admin\Downloads\FitnessClub\obj\Debug\FitnessClub.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\FitnessClub\obj\Debug\FitnessClub.exe
+C:\Users\Admin\Downloads\FitnessClub\obj\Debug\FitnessClub.pdb
+D:\!учеба\4 курс\курсовая\FitnessClub\bin\Debug\FitnessClub.exe.config
+D:\!учеба\4 курс\курсовая\FitnessClub\bin\Debug\FitnessClub.exe
+D:\!учеба\4 курс\курсовая\FitnessClub\bin\Debug\FitnessClub.pdb
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\FitnessClub.csproj.AssemblyReference.cache
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\FitnessClub.exe.config
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\MainWindow.baml
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\App.baml
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\MainWindow.g.cs
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\App.g.cs
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\FitnessClub_MarkupCompile.cache
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\FitnessClub.g.resources
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\FitnessClub.csproj.CoreCompileInputs.cache
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\FitnessClub.exe
+D:\!учеба\4 курс\курсовая\FitnessClub\obj\Debug\FitnessClub.pdb

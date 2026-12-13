@@ -1,0 +1,297 @@
+<Window x:Class="FitnessClub.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fitness Club" Height="820" Width="1320" MinHeight="700" MinWidth="1100"
+        WindowStartupLocation="CenterScreen" Background="#FFF9FC">
+    <Window.Resources>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#655564"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="Margin" Value="4,3"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="10" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#FFF0F6"/>
+                                <Setter Property="Foreground" Value="#C95C91"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#3F3540"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid x:Name="LoginPanel" Visibility="Visible">
+            <Border Width="500" Padding="38" CornerRadius="26" Background="White"
+                    BorderBrush="#F0E3EA" BorderThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="FITNESS CLUB" FontSize="26" FontWeight="Bold" Foreground="#C95C91" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Управление фитнес-клубом" FontSize="14" Foreground="#8B7D88" HorizontalAlignment="Center" Margin="0,6,0,24"/>
+                    <TextBlock Text="Вход в систему" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <TextBlock Text="Логин"/>
+                    <TextBox x:Name="LoginBox" Height="38"/>
+                    <TextBlock Text="Пароль"/>
+                    <PasswordBox x:Name="PasswordBox" Height="38" Margin="4"/>
+                    <Border Background="#FFF0F6" CornerRadius="9" Padding="12" Margin="4,12,4,4">
+                        <StackPanel>
+                            <TextBlock Text="Проверка CAPTCHA" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="CaptchaQuestion" FontSize="18" Foreground="#C95C91" Margin="0,5"/>
+                            <TextBox x:Name="CaptchaAnswer" Height="35"/>
+                            <Button Content="Обновить капчу" Background="#E7B5CE" Click="RefreshCaptcha_Click" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+                    <Button Content="Войти" Height="44" Margin="4,14,4,4" Click="Login_Click"/>
+                    <Button Content="Регистрация клиента" Height="42" Background="#F3D1E1" Foreground="#7C4261" Click="ShowRegistration_Click"/>
+                    <TextBlock Text="Доступ: администратор, тренер, клиент" Foreground="#8B7D88" FontSize="12" HorizontalAlignment="Center" Margin="0,14"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid x:Name="RegistrationPanel" Visibility="Collapsed">
+            <Border Width="520" Padding="34" CornerRadius="24" Background="White"
+                    BorderBrush="#F0E3EA" BorderThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Регистрация клиента" FontSize="24" FontWeight="Bold" Foreground="#C95C91" Margin="0,0,0,16"/>
+                    <TextBlock Text="ФИО"/>
+                    <TextBox x:Name="RegName" Height="36"/>
+                    <TextBlock Text="Телефон"/>
+                    <TextBox x:Name="RegPhone" Height="36"/>
+                    <TextBlock Text="Дата рождения"/>
+                    <DatePicker x:Name="RegBirth" Height="36"/>
+                    <TextBlock Text="Логин"/>
+                    <TextBox x:Name="RegLogin" Height="36"/>
+                    <TextBlock Text="Пароль (от 8 символов)"/>
+                    <PasswordBox x:Name="RegPassword" Height="36" Margin="4"/>
+                    <TextBlock x:Name="RegCaptchaQuestion" FontSize="18" Foreground="#C95C91" Margin="4,10,4,0"/>
+                    <TextBox x:Name="RegCaptchaAnswer" Height="36"/>
+                    <Button Content="Создать аккаунт" Height="42" Margin="4,14,4,4" Click="Register_Click"/>
+                    <Button Content="Назад ко входу" Background="#F3D1E1" Foreground="#7C4261" Click="BackToLogin_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid x:Name="AppPanel" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="235"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="White" BorderBrush="#F0E3EA" BorderThickness="0,0,1,0">
+                <DockPanel Margin="16">
+                    <StackPanel DockPanel.Dock="Top" Margin="6,8,6,28">
+                        <TextBlock Text="FITNESS CLUB" FontSize="22" FontWeight="Bold" Foreground="#C95C91"/>
+                        <TextBlock Text="Панель управления" Foreground="#8B7D88" Margin="0,4"/>
+                    </StackPanel>
+                    <StackPanel x:Name="Navigation">
+                        <Button Style="{StaticResource NavButton}" Content="⌂  Главная" Tag="Home" Click="Navigate_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="♙  Клиенты" Tag="Clients" Click="Navigate_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="✦  Тренеры" Tag="Trainers" Click="Navigate_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="▦  Занятия" Tag="Classes" Click="Navigate_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="◷  Записи" Tag="Bookings" Click="Navigate_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="✓  Посещаемость" Tag="Attendance" Click="Navigate_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="♡  Абонементы" Tag="Memberships" Click="Navigate_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="₽  Оплаты" Tag="Payments" Click="Navigate_Click"/>
+                        <Button Style="{StaticResource NavButton}" Content="▤  Отчёты" Tag="Reports" Click="Navigate_Click"/>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Bottom">
+                        <TextBlock x:Name="CurrentUserText" Text="Пользователь" Foreground="#8B7D88" Margin="8"/>
+                        <Button Content="Выйти из аккаунта" Background="#F3D1E1" Foreground="#7C4261" Click="Logout_Click"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Column="1" Margin="28">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Margin="0,0,0,22">
+                    <TextBlock x:Name="PageTitle" Text="Главная" FontSize="28" FontWeight="Bold"/>
+                    <TextBlock x:Name="PageSubtitle" Text="Добро пожаловать в Fitness Club" Foreground="#8B7D88" Margin="0,5"/>
+                </StackPanel>
+
+                <Grid Grid.Row="1">
+                    <Grid x:Name="HomeView">
+                        <StackPanel>
+                            <UniformGrid Columns="4" Margin="0,0,0,16">
+                                <Border Background="White" CornerRadius="15" Padding="18" Margin="6">
+                                    <StackPanel><TextBlock Text="Клиенты" Foreground="#8B7D88"/><TextBlock x:Name="ClientCount" Text="0" FontSize="28" FontWeight="Bold" Foreground="#C95C91"/></StackPanel>
+                                </Border>
+                                <Border Background="White" CornerRadius="15" Padding="18" Margin="6">
+                                    <StackPanel><TextBlock Text="Тренеры" Foreground="#8B7D88"/><TextBlock x:Name="TrainerCount" Text="0" FontSize="28" FontWeight="Bold" Foreground="#C95C91"/></StackPanel>
+                                </Border>
+                                <Border Background="White" CornerRadius="15" Padding="18" Margin="6">
+                                    <StackPanel><TextBlock Text="Занятия" Foreground="#8B7D88"/><TextBlock x:Name="ClassCount" Text="0" FontSize="28" FontWeight="Bold" Foreground="#C95C91"/></StackPanel>
+                                </Border>
+                                <Border Background="White" CornerRadius="15" Padding="18" Margin="6">
+                                    <StackPanel><TextBlock Text="Активные абонементы" Foreground="#8B7D88"/><TextBlock x:Name="MembershipCount" Text="0" FontSize="28" FontWeight="Bold" Foreground="#C95C91"/></StackPanel>
+                                </Border>
+                            </UniformGrid>
+                            <Border Background="#FFF0F6" CornerRadius="18" Padding="20" Margin="6">
+                                <StackPanel>
+                                    <TextBlock Text="Добро пожаловать!" FontSize="20" FontWeight="SemiBold" Foreground="#C95C91"/>
+                                    <TextBlock Text="Используйте меню слева для управления клиентами, тренерами, расписанием, записями, посещаемостью и абонементами." TextWrapping="Wrap" FontSize="14" Margin="0,8"/>
+                                    <TextBlock Text="В системе работает ролевой доступ: администратор управляет данными, тренер работает с занятиями и посещаемостью, клиент просматривает расписание и свои записи." TextWrapping="Wrap" Foreground="#8B7D88"/>
+                                </StackPanel>
+                            </Border>
+                            <DataGrid x:Name="HomeScheduleGrid" Height="330"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="ClientsView" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <WrapPanel>
+                                    <TextBox x:Name="ClientSearch" Width="230" ToolTip="Поиск по ФИО / абонементу"/>
+                                    <Button Content="Найти" Click="ClientSearch_Click"/>
+                                    <Button Content="Сброс" Background="#E7B5CE" Foreground="#7C4261" Click="ClientReset_Click"/>
+                                </WrapPanel>
+                                <Border Background="White" CornerRadius="12" Padding="12" Margin="4">
+                                    <WrapPanel VerticalAlignment="Center">
+                                        <TextBox x:Name="ClientNameInput" Width="180" ToolTip="ФИО"/>
+                                        <TextBox x:Name="ClientPhoneInput" Width="140" ToolTip="Телефон"/>
+                                        <DatePicker x:Name="ClientBirthInput" Width="130"/>
+                                        <ComboBox x:Name="ClientMembershipInput" Width="170" DisplayMemberPath="TypeName" SelectedValuePath="MembershipTypeId"/>
+                                        <Button Content="Добавить клиента" Click="AddClient_Click"/>
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+                            <DataGrid x:Name="ClientsGrid" DockPanel.Dock="Bottom"/>
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid x:Name="TrainersView" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <Border Background="White" CornerRadius="12" Padding="12" Margin="4">
+                                    <WrapPanel>
+                                        <TextBox x:Name="TrainerNameInput" Width="190" ToolTip="ФИО тренера"/>
+                                        <TextBox x:Name="TrainerSpecializationInput" Width="190" ToolTip="Специализация"/>
+                                        <TextBox x:Name="TrainerPhoneInput" Width="150" ToolTip="Телефон"/>
+                                        <Button Content="Добавить тренера" Click="AddTrainer_Click"/>
+                                        <Button Content="Удалить выбранного" Background="#E7B5CE" Foreground="#7C4261" Click="DeleteTrainer_Click"/>
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+                            <DataGrid x:Name="TrainersGrid"/>
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid x:Name="ClassesView" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <Border Background="White" CornerRadius="12" Padding="12" Margin="4">
+                                    <WrapPanel>
+                                        <TextBox x:Name="ClassNameInput" Width="180" ToolTip="Название занятия"/>
+                                        <ComboBox x:Name="ClassTrainerInput" Width="190" DisplayMemberPath="FullName" SelectedValuePath="TrainerId"/>
+                                        <ComboBox x:Name="ClassDayInput" Width="120"/>
+                                        <TextBox x:Name="ClassTimeInput" Width="90" ToolTip="Время HH:mm"/>
+                                        <TextBox x:Name="ClassCapacityInput" Width="80" ToolTip="Количество мест"/>
+                                        <Button Content="Добавить занятие" Click="AddClass_Click"/>
+                                        <Button Content="Удалить выбранное" Background="#E7B5CE" Foreground="#7C4261" Click="DeleteClass_Click"/>
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+                            <DataGrid x:Name="ClassesGrid"/>
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid x:Name="BookingsView" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <Border Background="White" CornerRadius="12" Padding="12" Margin="4">
+                                    <WrapPanel>
+                                        <ComboBox x:Name="BookingClientInput" Width="210" DisplayMemberPath="FullName" SelectedValuePath="ClientId"/>
+                                        <ComboBox x:Name="BookingClassInput" Width="260" DisplayMemberPath="ClassLabel" SelectedValuePath="ClassId"/>
+                                        <DatePicker x:Name="BookingDateInput" Width="140"/>
+                                        <Button Content="Записать клиента" Click="AddBooking_Click"/>
+                                        <Button Content="Отменить выбранную запись" Background="#E7B5CE" Foreground="#7C4261" Click="CancelBooking_Click"/>
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+                            <DataGrid x:Name="BookingsGrid"/>
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid x:Name="AttendanceView" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <Border Background="White" CornerRadius="12" Padding="12" Margin="4">
+                                    <WrapPanel>
+                                        <TextBlock Text="Выберите запись в таблице и отметьте:" VerticalAlignment="Center" Margin="6"/>
+                                        <Button Content="Посетил" Click="MarkPresent_Click"/>
+                                        <Button Content="Не посетил" Background="#E7B5CE" Foreground="#7C4261" Click="MarkAbsent_Click"/>
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+                            <DataGrid x:Name="AttendanceGrid"/>
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid x:Name="MembershipsView" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <Border x:Name="MembershipEntryPanel" Background="White" CornerRadius="12" Padding="12" Margin="4">
+                                    <WrapPanel>
+                                        <ComboBox x:Name="MembershipClientInput" Width="210" DisplayMemberPath="FullName" SelectedValuePath="ClientId"/>
+                                        <ComboBox x:Name="MembershipTypeInput" Width="190" DisplayMemberPath="TypeName" SelectedValuePath="MembershipTypeId"/>
+                                        <DatePicker x:Name="MembershipStartInput" Width="140"/>
+                                        <DatePicker x:Name="MembershipEndInput" Width="140"/>
+                                        <Button Content="Оформить абонемент" Click="AddMembership_Click"/>
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+                            <DataGrid x:Name="MembershipsGrid"/>
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid x:Name="PaymentsView" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <Border Background="White" CornerRadius="12" Padding="12" Margin="4">
+                                    <WrapPanel>
+                                        <ComboBox x:Name="PaymentMembershipInput" Width="260" DisplayMemberPath="PaymentLabel" SelectedValuePath="ClientMembershipId"/>
+                                        <TextBox x:Name="PaymentAmountInput" Width="110" ToolTip="Сумма"/>
+                                        <ComboBox x:Name="PaymentMethodInput" Width="140"/>
+                                        <Button Content="Добавить оплату" Click="AddPayment_Click"/>
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+                            <DataGrid x:Name="PaymentsGrid"/>
+                        </DockPanel>
+                    </Grid>
+
+                    <Grid x:Name="ReportsView" Visibility="Collapsed">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <Border Background="White" CornerRadius="12" Padding="12" Margin="4">
+                                    <WrapPanel>
+                                        <TextBlock Text="Период с" VerticalAlignment="Center"/>
+                                        <DatePicker x:Name="ReportStart" Width="140"/>
+                                        <TextBlock Text="по" VerticalAlignment="Center"/>
+                                        <DatePicker x:Name="ReportEnd" Width="140"/>
+                                        <Button Content="Сформировать отчёт" Click="Report_Click"/>
+                                        <Button Content="Экспорт CSV" Background="#E7B5CE" Foreground="#7C4261" Click="ExportReport_Click"/>
+                                    </WrapPanel>
+                                </Border>
+                                <TextBlock x:Name="ReportSummary" Margin="10" FontSize="15" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <DataGrid x:Name="ReportsGrid"/>
+                        </DockPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
